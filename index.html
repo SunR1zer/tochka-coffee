@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Точка — демонстрационный сайт вымышленной кофейни. Меню и пробный заказ.">
+  <title>Точка — кофе и немного времени для себя</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#menu">Перейти к меню</a>
+  <div class="demo-bar">Учебный проект · кофейня и заказ вымышленные</div>
+  <header class="site-header wrap">
+    <a class="logo" href="#top" aria-label="Точка, на главную">точка<span>.</span></a>
+    <nav aria-label="Основная навигация"><a href="#about">О нас</a><a href="#menu">Меню</a><a href="#contacts">Контакты</a></nav>
+    <button class="cart-trigger" type="button" id="open-cart" aria-label="Открыть корзину">Заказ <span id="cart-count">0</span></button>
+  </header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow"><span class="tiny-dot"></span> ВАША ПАУЗА В ГОРОДЕ</p><h1 id="hero-title">Кофе.<br>И точка<span>.</span></h1><p class="hero-description">Место для первой чашки, неспешных разговоров и маленькой передышки посреди дня.</p><a class="button button-dark" href="#menu">Посмотреть меню</a><p class="hero-note">Демонстрационный сайт вымышленной кофейни</p></div>
+      <div class="hero-art" role="img" aria-label="Созданная для проекта иллюстрация чашки капучино на блюдце"><img class="hero-image" src="assets/hero-cup-v2.png" alt=""><div class="art-label">хороший день<br>начинается здесь <span>✳</span></div><span class="art-stamp">КОФЕ<br>И ПАУЗА</span></div>
+    </section>
+    <div class="ticker" aria-hidden="true"><div>КОФЕ НА СВОЁМ МЕСТЕ <span>✳</span> НЕСПЕШНО И СО ВКУСОМ <span>✳</span> КОФЕ НА СВОЁМ МЕСТЕ <span>✳</span> НЕСПЕШНО И СО ВКУСОМ <span>✳</span></div></div>
+    <section class="about wrap section" id="about"><div><p class="section-kicker">НЕМНОГО О НАС</p><h2>У каждого дня<br>есть своя <em>точка.</em></h2></div><div class="about-copy"><span class="asterisk">✳</span><p>Мы придумали «Точку» как место, куда можно зайти за кофе и остаться ещё на минутку.</p><p>Здесь всё просто: знакомые напитки, что-нибудь к чашке и время, которое принадлежит вам.</p></div></section>
+    <section class="menu-section" id="menu"><div class="wrap section"><div class="section-heading"><div><p class="section-kicker">ВЫБИРАЙТЕ, ЧТО ПО ДУШЕ</p><h2>Меню <em>Точки.</em></h2></div><p>Цены — для примера.<br>Слои напитков показаны схематично.</p></div><div class="filters" role="group" aria-label="Категория меню"><button class="filter active" type="button" data-filter="all" aria-pressed="true">Всё меню</button><button class="filter" type="button" data-filter="coffee" aria-pressed="false">Кофе</button><button class="filter" type="button" data-filter="drinks" aria-pressed="false">Без кофе</button><button class="filter" type="button" data-filter="dessert" aria-pressed="false">Десерты</button></div><div class="menu-grid" id="menu-grid"></div><div class="menu-foot"><span>✳</span><p>Выберите позицию, настройте её под себя<br>и попробуйте собрать заказ.</p><button class="text-button" id="open-cart-bottom" type="button">Перейти к заказу</button></div></div></section>
+    <section class="visit wrap section" id="contacts"><div><p class="section-kicker">ДО ВСТРЕЧИ В ТЕОРИИ</p><h2>Загляните<br>на <em>огонёк.</em></h2><p>А пока — только на этой странице. «Точка» придумана для портфолио, поэтому настоящего адреса и телефона у неё нет.</p><span class="example-label">ПРИМЕР КОНТАКТНОГО БЛОКА</span></div><div class="visit-card"><span class="visit-sun">✳</span><p>ВЫМЫШЛЕННАЯ КОФЕЙНЯ</p><strong>Место для<br>вашей паузы<span>.</span></strong><div>Адрес и часы работы появятся здесь<br>в настоящем проекте.</div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="logo footer-logo" href="#top">точка<span>.</span></a><p>Учебный проект для портфолио.<br>Все совпадения случайны.</p><a href="#top">Наверх ↑</a></div></footer>
+  <dialog id="product-dialog" aria-labelledby="product-title"><form id="product-form"><div class="dialog-head"><p class="section-kicker">СОБЕРЁМ ВАШ ЗАКАЗ</p><button class="close" type="button" data-close aria-label="Закрыть окно">×</button></div><h2 id="product-title"></h2><p class="dialog-description" id="product-description"></p><div id="product-options"><fieldset><legend>Размер</legend><div class="choice-row"><label class="choice"><input type="radio" name="size" value="regular" checked><span>Обычный <small>в цене</small></span></label><label class="choice"><input type="radio" name="size" value="large"><span>Большой <small>+70 ₽</small></span></label></div></fieldset><fieldset><legend>Добавки <small>по желанию</small></legend><label class="extra"><input type="checkbox" name="extra" value="oat"><span>Овсяное молоко</span><span>+50 ₽</span></label><label class="extra"><input type="checkbox" name="extra" value="syrup"><span>Ванильный сироп</span><span>+40 ₽</span></label></fieldset></div><button type="submit" class="button button-dark dialog-submit">Добавить в заказ <span id="product-price"></span></button></form></dialog>
+  <dialog id="cart-dialog" aria-labelledby="cart-title"><div class="dialog-head"><p class="section-kicker">ВАША ПАУЗА</p><button class="close" type="button" data-close aria-label="Закрыть корзину">×</button></div><h2 id="cart-title">Ваш заказ<span class="accent">.</span></h2><p class="dialog-description">Демонстрационный заказ: ничего не отправляется.</p><p id="cart-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p><div id="cart-items" class="cart-items"></div><div id="cart-summary"><div class="total"><span>Итого</span><strong id="cart-total">0 ₽</strong></div><button type="button" class="button button-dark dialog-submit" id="confirm-order">Проверить заказ</button></div><button class="text-button continue" type="button" data-close>Продолжить выбор</button></dialog>
+  <dialog id="confirmation-dialog" aria-labelledby="confirmation-title"><div class="dialog-head"><p class="section-kicker">ВСЁ ПОЛУЧИЛОСЬ</p><button class="close" type="button" data-close aria-label="Закрыть подтверждение">×</button></div><div class="confirmation-icon">✳</div><h2 id="confirmation-title">Заказ собран<span class="accent">.</span></h2><p class="dialog-description">Это демонстрация: заказ никуда не отправлен, оплата не требуется. Спасибо, что попробовали!</p><div class="confirmation-total">Итого <strong id="confirmation-total"></strong></div><button class="button button-dark dialog-submit" type="button" id="finish-order">Завершить и очистить заказ</button></dialog>
+</body>
+</html>
