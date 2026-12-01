@@ -21,9 +21,9 @@ Browse the categories, choose a product, select a size and extras, and add it to
 With Node.js installed:
 
 ```bash
-node --test tests/cart.test.mjs
+node --test tests/*.test.mjs
 ```
 
-`index.html`, `styles.css`, `app.mjs` and `cart.mjs` contain the website. `assets/` contains the illustrations and
+`index.html`, `styles.css`, `app.mjs` and `cart.mjs` contain the website. `assets/` contains the illustrations.
 
-[Project description and screenshots in Telegram (Russian)](https://t.me/uwillrise/26)
+[Project screenshots in Telegram (Russian)](https://t.me/uwillrise/28)
