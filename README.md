@@ -1,35 +1,29 @@
-# Точка — демонстрационный сайт кофейни
+# Tochka — coffee shop demo
 
-Учебный проект для портфолио: одностраничный сайт вымышленной кофейни с меню и пробной корзиной. Сайт и иллюстрации созданы специально для этого проекта; изображение чашки на первом экране сгенерировано с помощью ИИ. Напитки и десерты в меню изображены схематично; слои напитков не обозначают точные пропорции. Названия, описания и цены придуманы; заведение не существует.
+A learning project for a fictional coffee shop: a responsive single-page website with an interactive menu and demo cart. Products, prices and the business are fictional. The hero cup image was generated with AI; drink illustrations are schematic rather than exact recipes.
 
-## Как запустить
+## Run locally
 
-Нужен Python 3. В терминале перейдите в папку проекта и запустите встроенный веб-сервер:
+Python 3 is required. From this directory:
 
 ```bash
-cd "tochka-coffee"
 python3 -m http.server 8000
 ```
 
-Откройте в браузере [http://localhost:8000](http://localhost:8000). Если порт занят, замените `8000` на другой, например `8001`. Для остановки сервера нажмите `Ctrl+C` в терминале. Открывайте сайт через сервер, а не двойным щелчком по HTML: браузер может блокировать загрузку JavaScript-модулей из локальных файлов.
+Open [http://localhost:8000](http://localhost:8000). If the port is busy, choose another one. Stop the server with Ctrl+C. Serve the site over HTTP rather than opening the HTML file directly, because browsers may block JavaScript modules on local files.
 
-## Что попробовать
+## Try it
 
-1. Перейдите к меню и переключите категории.
-2. Выберите напиток, задайте размер и добавки. Нажмите «Добавить в заказ».
-3. В корзине измените количество, удалите позицию и проверьте итог.
-4. Нажмите «Проверить заказ»: появится подтверждение демонстрации.
-5. Для проверки с клавиатуры используйте Tab, Shift+Tab, Enter, пробел и Escape. На телефоне страница подстраивается под ширину экрана.
+Browse the categories, choose a product, select a size and extras, and add it to the cart. Change quantities or remove items; the total updates automatically. The checkout dialog is a demo. It does not process payments or send an order. Closing the confirmation preserves the cart; the finish button clears it. Refreshing the page also clears the cart.
 
-Например, большой латте с овсяным молоком стоит 360 ₽: 240 + 70 + 50. Два таких напитка стоят 720 ₽.
+## Tests
 
-## Устройство и ограничения
+With Node.js installed:
 
-- `index.html` — содержание и структура страницы.
-- `styles.css` — оформление и адаптация под разные экраны.
-- `app.mjs` — меню, диалоги и обработка действий.
-- `cart.mjs` — функции корзины и расчёт стоимости.
-- `tests/cart.test.mjs` — проверки расчётов (для запуска нужен Node.js: `node --test tests/cart.test.mjs`).
-- `screenshots/` — снимки страницы для просмотра на компьютере и телефоне.
+```bash
+node --test tests/cart.test.mjs
+```
 
-Сайт не собирает личные данные, не принимает оплату и не отправляет заказы. Нет доставки, настоящих контактов и сервера заказов. Корзина существует только в памяти открытой вкладки: при обновлении страницы она очищается. После подтверждения кнопка «Завершить и очистить заказ» очищает корзину; закрытие окна крестиком или клавишей Escape сохраняет её. Цены указаны исключительно для демонстрации.
+`index.html`, `styles.css`, `app.mjs` and `cart.mjs` contain the website. `assets/` contains the illustrations and
+
+[Project description and screenshots in Telegram (Russian)](https://t.me/uwillrise/26)

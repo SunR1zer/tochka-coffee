@@ -1,16 +1,16 @@
 import { addItem, changeQuantity, removeItem, getTotal, describeItem, cartChangeMessage } from './cart.mjs';
 
 const products = [
-  { id:'espresso', category:'coffee', name:'Эспрессо', description:'Насыщенный и собранный. Маленькая чашка, большой характер.', price:170, visual:'espresso', label:'КОФЕ', recipe:'эспрессо' },
-  { id:'cappuccino', category:'coffee', name:'Капучино', description:'Эспрессо и нежная молочная пена. Классика на каждый день.', price:230, visual:'cappuccino', label:'КОФЕ', recipe:'эспрессо · молоко · молочная пена' },
-  { id:'latte', category:'coffee', name:'Латте', description:'Мягкий кофе с молоком для долгой и приятной паузы.', price:240, visual:'latte', label:'КОФЕ', recipe:'эспрессо · молоко · немного пены' },
-  { id:'raf', category:'coffee', name:'Ванильный раф', description:'Сливочный кофе с тонкой ванильной нотой.', price:290, visual:'raf', label:'КОФЕ', recipe:'эспрессо · сливки · ваниль' },
-  { id:'matcha', category:'drinks', name:'Матча латте', description:'Зелёная матча и молоко: нежно, ярко, без кофе.', price:280, visual:'matcha', label:'БЕЗ КОФЕ', recipe:'матча · молоко' },
-  { id:'cocoa', category:'drinks', name:'Какао', description:'Шоколадное, согревающее и совсем не торопится.', price:240, visual:'cocoa', label:'БЕЗ КОФЕ', recipe:'какао · молоко' },
-  { id:'cheesecake', category:'dessert', name:'Чизкейк', description:'Нежный сливочный десерт на песочной основе.', price:280, visual:'cake', label:'ДЕСЕРТ' },
-  { id:'cookie', category:'dessert', name:'Печенье с шоколадом', description:'Большое печенье с кусочками тёмного шоколада.', price:160, visual:'cookie', label:'ДЕСЕРТ' }
+  { id:'espresso', category:'coffee', name:'Espresso', description:'Rich and bold. A small cup with a big character.', price:170, visual:'espresso', label:'COFFEE', recipe:'espresso' },
+  { id:'cappuccino', category:'coffee', name:'Cappuccino', description:'Espresso with soft milk foam. An everyday classic.', price:230, visual:'cappuccino', label:'COFFEE', recipe:'espresso · milk · milk foam' },
+  { id:'latte', category:'coffee', name:'Latte', description:'Smooth coffee with milk for a relaxed break.', price:240, visual:'latte', label:'COFFEE', recipe:'espresso · milk · a little foam' },
+  { id:'raf', category:'coffee', name:'Vanilla raf', description:'Creamy coffee with a hint of vanilla.', price:290, visual:'raf', label:'COFFEE', recipe:'espresso · cream · vanilla' },
+  { id:'matcha', category:'drinks', name:'Matcha latte', description:'Green matcha and milk: smooth and bright.', price:280, visual:'matcha', label:'COFFEE-FREE', recipe:'matcha · milk' },
+  { id:'cocoa', category:'drinks', name:'Hot chocolate', description:'A warming chocolate drink.', price:240, visual:'cocoa', label:'COFFEE-FREE', recipe:'cocoa · milk' },
+  { id:'cheesecake', category:'dessert', name:'Cheesecake', description:'Creamy cheesecake on a biscuit base.', price:280, visual:'cake', label:'DESSERT' },
+  { id:'cookie', category:'dessert', name:'Chocolate chip cookie', description:'A large cookie with dark chocolate pieces.', price:160, visual:'cookie', label:'DESSERT' }
 ];
-const extras = { oat: { name:'Овсяное молоко', price:50 }, syrup: { name:'Ванильный сироп', price:40 } };
+const extras = { oat: { name:'Oat milk', price:50 }, syrup: { name:'Vanilla syrup', price:40 } };
 const money = amount => `${amount} ₽`;
 const $ = selector => document.querySelector(selector);
 let cart = [];
@@ -19,7 +19,7 @@ const productDialog = $('#product-dialog');
 const cartDialog = $('#cart-dialog');
 const confirmationDialog = $('#confirmation-dialog');
 
-// Рисунки показывают состав схематично, а не точные пропорции рецепта.
+// The illustrations are schematic and do not show exact recipe proportions.
 const drinkColors = {
   espresso: ['#5f342e', '#b8764e', '#d6a477'],
   cappuccino: ['#72443a', '#cf9f7c', '#fff1d8'],
@@ -37,7 +37,7 @@ function drinkIllustration(product) {
   const upper = small ? 96 : product.id === 'latte' ? 68 : product.id === 'cappuccino' ? 78 : 72;
   return `<svg class="drink-illustration" viewBox="0 0 240 180" aria-hidden="true"><defs><clipPath id="cup-${product.id}"><path d="${body}"/></clipPath><linearGradient id="glass-${product.id}" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".55"/><stop offset=".28" stop-color="#fff" stop-opacity=".08"/><stop offset=".75" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#684435" stop-opacity=".13"/></linearGradient></defs><ellipse cx="120" cy="164" rx="69" ry="9" fill="#6f4a43" opacity=".14"/><path d="M163 ${small ? 97 : 72} C201 ${small ? 89 : 67}, 202 ${small ? 132 : 123}, 159 ${small ? 129 : 117}" fill="none" stroke="#f7e8d7" stroke-width="9"/><path d="${body}" fill="#f8eee2"/><g clip-path="url(#cup-${product.id})"><rect x="75" y="${bounds.y}" width="90" height="${bounds.height}" fill="${bottom}"/><rect x="75" y="${upper}" width="90" height="${lower-upper}" fill="${middle}"/><rect x="75" y="${bounds.y}" width="90" height="${Math.max(0,upper-bounds.y)}" fill="${top}"/><rect x="75" y="${bounds.y}" width="90" height="${bounds.height}" fill="url(#glass-${product.id})"/></g><path d="${body}" fill="none" stroke="#fff6e9" stroke-width="4"/><path d="M86 ${small ? 92 : 57} L92 ${small ? 133 : 140}" stroke="#fff" stroke-opacity=".52" stroke-width="4" stroke-linecap="round"/><ellipse cx="120" cy="${small ? 82 : 45}" rx="44" ry="8" fill="${top}" stroke="#fff6e9" stroke-width="4"/></svg>`;
 }
-// Условные рисунки десертов выполнены в той же палитре и масштабе, что и напитки.
+// Dessert illustrations use the same palette and scale as the drinks.
 function dessertIllustration(product) {
   const dessert = product.id === 'cheesecake'
     ? `<g stroke-linejoin="round">
@@ -61,12 +61,12 @@ function dessertIllustration(product) {
   return `<svg class="drink-illustration" viewBox="0 0 240 180" aria-hidden="true"><ellipse cx="120" cy="157" rx="71" ry="10" fill="#6f4a43" opacity=".14"/><ellipse cx="120" cy="148" rx="76" ry="17" fill="#e2cbbb"/><ellipse cx="120" cy="143" rx="76" ry="16" fill="#fff1df"/><ellipse cx="120" cy="143" rx="61" ry="11" fill="#f3e0ce"/>${dessert}</svg>`;
 }
 function renderMenu(category = 'all') {
-  $('#menu-grid').innerHTML = products.filter(p => category === 'all' || p.category === category).map(p => `<article class="menu-card"><div class="product-art ${p.visual}" aria-hidden="true">${p.category === 'dessert' ? dessertIllustration(p) : drinkIllustration(p)}<span class="product-type">${p.label}</span></div><div class="card-content"><div class="card-heading"><h3>${p.name}</h3><strong>${money(p.price)}</strong></div><p>${p.description}</p>${p.recipe ? `<div class="recipe"><span>Состав</span> ${p.recipe}</div>` : ''}<button type="button" class="add-button" data-product="${p.id}" aria-label="Выбрать ${p.name}">Выбрать <span aria-hidden="true">+</span></button></div></article>`).join('');
+  $('#menu-grid').innerHTML = products.filter(p => category === 'all' || p.category === category).map(p => `<article class="menu-card"><div class="product-art ${p.visual}" aria-hidden="true">${p.category === 'dessert' ? dessertIllustration(p) : drinkIllustration(p)}<span class="product-type">${p.label}</span></div><div class="card-content"><div class="card-heading"><h3>${p.name}</h3><strong>${money(p.price)}</strong></div><p>${p.description}</p>${p.recipe ? `<div class="recipe"><span>Ingredients</span> ${p.recipe}</div>` : ''}<button type="button" class="add-button" data-product="${p.id}" aria-label="Choose ${p.name}">Choose <span aria-hidden="true">+</span></button></div></article>`).join('');
 }
 function selectedOptions() {
   if (selectedProduct.category === 'dessert') return { size:'', sizePrice:0, extras:[] };
   const large = document.querySelector('input[name="size"]:checked').value === 'large';
-  return { size:large ? 'Большой' : 'Обычный', sizePrice:large ? 70 : 0, extras:[...document.querySelectorAll('input[name="extra"]:checked')].map(input => extras[input.value]) };
+  return { size:large ? 'Large' : 'Regular', sizePrice:large ? 70 : 0, extras:[...document.querySelectorAll('input[name="extra"]:checked')].map(input => extras[input.value]) };
 }
 function updateProductPrice() {
   const opts = selectedOptions();
@@ -84,14 +84,14 @@ function openProduct(id) {
 function renderCart() {
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
   $('#cart-count').textContent = count;
-  $('#open-cart').setAttribute('aria-label', `Открыть корзину, товаров: ${count}`);
+  $('#open-cart').setAttribute('aria-label', `Open cart, items: ${count}`);
   $('#cart-total').textContent = money(getTotal(cart));
   $('#cart-summary').hidden = !cart.length;
   $('#cart-items').innerHTML = cart.length ? cart.map((item, index) => {
     const description = describeItem(item);
-    const details = [item.size, ...item.extras.map(extra => extra.name)].filter(Boolean).join(' · ') || 'Десерт';
-    return `<article class="cart-item"><div class="cart-item-top"><div><h3>${item.product.name}</h3><p>${details}</p></div><strong>${money(item.unitPrice * item.quantity)}</strong></div><div class="cart-item-actions"><div class="quantity" aria-label="Количество: ${description}"><button type="button" data-action="minus" data-index="${index}" aria-label="Уменьшить количество: ${description}">−</button><span>${item.quantity}</span><button type="button" data-action="plus" data-index="${index}" aria-label="Увеличить количество: ${description}">+</button></div><button class="remove" type="button" data-action="remove" data-index="${index}" aria-label="Удалить: ${description}">Удалить</button></div></article>`;
-  }).join('') : '<div class="empty-cart"><span>☕</span><p>Пока здесь пусто.</p><p>Выберите что-нибудь в меню.</p></div>';
+    const details = [item.size, ...item.extras.map(extra => extra.name)].filter(Boolean).join(' · ') || 'Dessert';
+    return `<article class="cart-item"><div class="cart-item-top"><div><h3>${item.product.name}</h3><p>${details}</p></div><strong>${money(item.unitPrice * item.quantity)}</strong></div><div class="cart-item-actions"><div class="quantity" aria-label="Quantity: ${description}"><button type="button" data-action="minus" data-index="${index}" aria-label="Decrease quantity: ${description}">−</button><span>${item.quantity}</span><button type="button" data-action="plus" data-index="${index}" aria-label="Increase quantity: ${description}">+</button></div><button class="remove" type="button" data-action="remove" data-index="${index}" aria-label="Remove: ${description}">Remove</button></div></article>`;
+  }).join('') : '<div class="empty-cart"><span>☕</span><p>Your cart is empty.</p><p>Choose something from the menu.</p></div>';
 }
 $('#menu-grid').addEventListener('click', event => { const button = event.target.closest('[data-product]'); if (button) openProduct(button.dataset.product); });
 $('.filters').addEventListener('click', event => { const button = event.target.closest('[data-filter]'); if (!button) return; document.querySelectorAll('.filter').forEach(filter => { const active = filter === button; filter.classList.toggle('active', active); filter.setAttribute('aria-pressed', String(active)); }); renderMenu(button.dataset.filter); });

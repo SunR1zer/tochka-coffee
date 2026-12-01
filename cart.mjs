@@ -1,4 +1,4 @@
-// Чистые функции корзины: они не зависят от страницы и легко проверяются отдельно.
+// Cart functions are independent of the page and can be tested separately.
 export function addItem(cart, product, options = { size: '', sizePrice: 0, extras: [] }) {
   const extras = [...options.extras].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
   const key = JSON.stringify([product.id, options.size, extras.map(extra => extra.name)]);
@@ -12,13 +12,13 @@ export function changeQuantity(cart, key, amount) {
 export function removeItem(cart, key) { return cart.filter(item => item.key !== key); }
 export function getTotal(cart) { return cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0); }
 
-// Описание позволяет отличить разные варианты одного напитка в корзине.
+// Descriptions distinguish different versions of the same drink.
 export function describeItem(item) {
   return [item.product.name, item.size, ...item.extras.map(extra => extra.name)].filter(Boolean).join(', ');
 }
 export function cartChangeMessage(item, quantity, total) {
   const description = describeItem(item);
   return quantity > 0
-    ? `${description}. Количество: ${quantity}. Итого: ${total} ₽.`
-    : `Позиция ${description} удалена из заказа. Итого: ${total} ₽.`;
+    ? `${description}. Quantity: ${quantity}. Total: ${total} ₽.`
+    : `Item ${description} removed from the order. Total: ${total} ₽.`;
 }
